@@ -1,0 +1,289 @@
+:root {
+  --ff-base: "Inter", sans-serif;
+
+  --fw-x-light: 200;
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-bold: 800;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --theme: ☀️;
+    color-scheme: light;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --theme: 🌑;
+    color-scheme: dark;
+  }
+}
+
+:root:has([value="☀️"]:checked) {
+  --theme: ☀️;
+  color-scheme: light;
+}
+:root:has([value="🌑"]:checked) {
+  --theme: 🌑;
+  color-scheme: dark;
+}
+/* --clr-text: hsl(231deg 63% 8%);
+--clr-bg: hsl(190, 100%, 92%); light */
+/* --clr-text: hsl(0 0 100%);
+--clr-bg: hsl(231deg 63% 8%); dark */
+
+body {
+  color-scheme: light;
+  --clr-text: hsl(0 0 0%);
+  --clr-body: hsl(0 0 100%);
+  --clr-main-header-bg: hsla(0 0% 50% / 0.125);
+}
+@container style(--theme: 🌑) {
+  body {
+    color-scheme: dark;
+    --clr-text: hsl(0 0 100%);
+    --clr-body: hsl(0 0 0%);
+    --clr-main-header-bg: hsla(0 0% 50% / 0.125);
+  }
+}
+
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Prevent font size inflation */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+/* Remove default margin in favour of better control in authored CSS */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+/* Set core body defaults */
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* Set shorter line heights on headings and interactive elements */
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+/* Balance text wrapping on headings */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+/* Make images easier to work with */
+img,
+picture,
+figure {
+  max-width: 100%;
+  display: block;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+body {
+  --flow-spacer: 1em;
+  --top-spacing: 1.5em;
+  font-family: var(--ff-base);
+  font-weight: var(--fw-regular);
+  font-size: 1.25rem;
+  color: var(--clr-text);
+  background-color: var(--clr-bg);
+}
+
+img {
+  width: 30vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-inline: auto;
+}
+
+.avatar {
+  inline-size: 70%;
+  margin-inline: auto;
+}
+
+fieldset {
+  border: none;
+}
+
+blockquote,
+p {
+  max-width: 50ch;
+  text-wrap: pretty;
+}
+
+blockquote,
+figcaption {
+  text-align: center;
+  margin-inline: auto;
+}
+
+figcaption {
+  font-size: 1rem;
+}
+
+figcaption,
+blockquote {
+  color: hsl(0 0 50%);
+}
+
+blockquote > p {
+  font-style: italic;
+}
+
+.passion {
+  text-align: center;
+  margin-block-start: 2em;
+}
+
+/* utility */
+
+.wrapper {
+  --max-width: 60rem;
+  width: min(100% - 2rem, var(--max-width));
+  margin-inline: auto;
+}
+
+.flow > *:not(:first-child) {
+  margin-block-start: var(--flow-spacer, 1.5em);
+}
+
+.margin-top-24 > * {
+  margin-block-start: var(--top-spacing, 1.5em);
+}
+
+/* block */
+
+.main-header {
+  background: var(--clr-main-header-bg);
+
+  border-radius: 0.5rem;
+  padding-block: 1rem;
+  padding-inline: 2rem;
+}
+
+.color-picker {
+  display: grid;
+  place-content: center;
+}
+
+.color-picker > fieldset {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem 2rem;
+  margin-inline: auto;
+  width: min-content;
+  border: 0;
+  background: var(--clr-main-header-bg);
+  border-radius: 0 0 1rem 1rem;
+}
+
+.main-header {
+  display: grid;
+  gap: var(--intro-section-gap, 1rem);
+}
+
+.main-header > h1 {
+  text-align: center;
+}
+
+@media (width > 780px) {
+  .main-header {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: min-content 1fr;
+    grid-template-areas:
+      "title title"
+      "text img";
+
+    align-items: start;
+  }
+
+  .main-header > *:nth-child(1) {
+    grid-area: title;
+  }
+  .main-header > *:nth-child(2) {
+    grid-area: text;
+  }
+  .main-header > *:nth-child(3) {
+    grid-area: img;
+  }
+}
+
+@media (width < 780px) {
+  .intro-speech {
+    text-align: center;
+    margin-inline: auto;
+  }
+}
+
+.passion {
+  padding-inline: 2rem;
+}
+
+.passion-lists {
+  display: grid;
+  gap: var(--passion-lists-spacing, 2rem);
+  place-content: center;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.passion-list p {
+  margin-block-start: 0.5em;
+}
