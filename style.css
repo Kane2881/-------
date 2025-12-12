@@ -7,6 +7,25 @@
   --fw-bold: 800;
 }
 
+/* ::view-transition-group(root) {
+  animation-duration: 2s;
+} */
+::view-transition-old(root) {
+  animation-delay: 500ms;
+}
+::view-transition-new(root) {
+  animation: circle-in 500ms;
+}
+
+@keyframes circle-in {
+  from {
+    clip-path: circle(0% at 50% 0%);
+  }
+  to {
+    clip-path: circle(130% at 50% 0%);
+  }
+}
+
 @media (prefers-color-scheme: light) {
   :root {
     --theme: ☀️;
@@ -36,15 +55,17 @@
 body {
   color-scheme: light;
   --clr-text: hsl(0 0 0%);
-  --clr-body: hsl(0 0 100%);
-  --clr-main-header-bg: hsla(0 0% 50% / 0.125);
+  --clr-bg: hsl(0 0 100%);
+  --clr-main-header-bg: hsla(0 0 45% / 0.25);
+  --clr-footer-bg: hsl(211 100% 12% / 0.125);
 }
 @container style(--theme: 🌑) {
   body {
     color-scheme: dark;
     --clr-text: hsl(0 0 100%);
-    --clr-body: hsl(0 0 0%);
-    --clr-main-header-bg: hsla(0 0% 50% / 0.125);
+    --clr-bg: hsl(0 0 0%);
+    --clr-main-header-bg: hsla(0 0% 50% / 0.25);
+    --clr-footer-bg: hsl(211 100% 10%);
   }
 }
 
@@ -139,6 +160,7 @@ select {
 body {
   --flow-spacer: 1em;
   --top-spacing: 1.5em;
+  --border-radius: 0.5rem;
   font-family: var(--ff-base);
   font-weight: var(--fw-regular);
   font-size: 1.25rem;
@@ -214,7 +236,7 @@ blockquote > p {
 .main-header {
   background: var(--clr-main-header-bg);
 
-  border-radius: 0.5rem;
+  border-radius: var(--border-radius);
   padding-block: 1rem;
   padding-inline: 2rem;
 }
@@ -273,10 +295,6 @@ blockquote > p {
   }
 }
 
-.passion {
-  padding-inline: 2rem;
-}
-
 .passion-lists {
   display: grid;
   gap: var(--passion-lists-spacing, 2rem);
@@ -284,6 +302,31 @@ blockquote > p {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 
+.passion-list {
+  background: var(--clr-main-header-bg);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+}
+
 .passion-list p {
   margin-block-start: 0.5em;
+}
+
+footer {
+  background: var(--clr-footer-bg);
+  padding-block: 0.125rem;
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.media-lists {
+  display: grid;
+  gap: var(--media-spacing, 1rem);
+  grid-auto-flow: column;
+  place-content: space-between;
+}
+
+.media-list svg {
+  width: 2rem;
+  height: 2rem;
+  border: none;
 }
